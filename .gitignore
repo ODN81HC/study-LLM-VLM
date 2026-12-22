@@ -66,3 +66,12 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Cache and build folder
+.vscode/
+build/
+models/
+
+# Models
+*.onnx
+*.pt
