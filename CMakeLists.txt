@@ -54,21 +54,18 @@ target_compile_options(study_llm_vlm PRIVATE
 enable_testing()
 find_package(GTest REQUIRED)
 # Create executable target from test .cpp file
-# add_executable(test_study_llm_vlm
-#     test/test_thread_pool.cpp
-#     test/test_cuda.cpp
-#     test/test_tensor.cpp
-#     test/test_trt.cpp
-# )
+add_executable(test_study_llm_vlm
+    test/test_trt.cpp
+)
 # Tell CMake: "This test needs symbols and headers from study_llm_vlm and GoogleTest"
-# target_link_libraries(test_study_llm_vlm PRIVATE
-#     study_llm_vlm
-#     GTest::gtest
-#     GTest::gtest_main
-# )
-# target_compile_options(test_study_llm_vlm PRIVATE ${PROJECT_WARNINGS_CXX})
-# include(GoogleTest)
-# gtest_discover_tests(test_study_llm_vlm)
+target_link_libraries(test_study_llm_vlm PRIVATE
+    study_llm_vlm
+    GTest::gtest
+    GTest::gtest_main
+)
+target_compile_options(test_study_llm_vlm PRIVATE ${PROJECT_WARNINGS_CXX})
+include(GoogleTest)
+gtest_discover_tests(test_study_llm_vlm)
 
 add_executable(vlm_pipeline src/main.cpp)
 target_link_libraries(vlm_pipeline PRIVATE study_llm_vlm ${OpenCV_LIBS})

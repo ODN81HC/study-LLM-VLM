@@ -53,6 +53,9 @@ public:
     const nvinfer1::Dims& outputDims() const;
     std::vector<TensorInfo> inputs();
     std::vector<TensorInfo> outputs();
+    // For dynamic shape models
+    void setInputShape(const std::string& name, const nvinfer1::Dims& dims);
+    nvinfer1::Dims getContextTensorShape(const std::string& name);
 
 private:
     std::unique_ptr<nvinfer1::IRuntime> runtime_;

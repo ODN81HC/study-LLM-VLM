@@ -120,6 +120,20 @@ std::vector<TensorInfo> TRTEngine::outputs()
     return outputs_;
 }
 
+void TRTEngine::setInputShape(const std::string& name, const nvinfer1::Dims& dims)
+{
+    if (!context_->setInputShape(name.c_str(), dims))
+    {
+        throw std::runtime_error{"Cannot set the shape!"};
+    }
+}
+
+nvinfer1::Dims TRTEngine::getContextTensorShape(const std::string& name)
+{
+    // Call context_->getTensorShape() instead of engine_->getTensorShape() because engine_ only get the static shape (for dynamic case it's [-1, 77] for CLIP)
+    return context_->getTensorShape(name.c_str());
+}
+
 void TRTLogger::log(Severity severity, const char* msg) noexcept
 {
     if (severity <= Severity::kWARNING)
